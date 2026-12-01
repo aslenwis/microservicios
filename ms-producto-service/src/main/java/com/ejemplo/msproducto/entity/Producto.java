@@ -1,13 +1,12 @@
-package com.ejemplo.msproductoservice.entity;
+package com.ejemplo.msproducto.entity;
 
-import jakarta.persistence.Column;
+import com.ejemplo.msproducto.dto.Categoria;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Transient;
 import lombok.Data;
-
-import java.math.BigDecimal;
 
 @Entity
 @Data
@@ -16,7 +15,8 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String nombre;
-    @Column(precision = 10, scale = 2)
-    private BigDecimal precio;
-    private Integer stock;
+    private Double precio;
+    private Integer categoriaId;
+    @Transient
+    private Categoria categoria;
 }

@@ -1,8 +1,9 @@
-package com.ejemplo.msproductoservice.service.impl;
+package com.ejemplo.msproducto.service.impl;
 
-import com.ejemplo.msproductoservice.entity.Producto;
-import com.ejemplo.msproductoservice.repository.ProductoRepository;
-import com.ejemplo.msproductoservice.service.ProductoService;
+import com.ejemplo.msproducto.entity.Producto;
+import com.ejemplo.msproducto.feign.CategoriaFeign;
+import com.ejemplo.msproducto.repository.ProductoRepository;
+import com.ejemplo.msproducto.service.ProductoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -13,20 +14,26 @@ import java.util.Optional;
 public class ProductoServiceImpl implements ProductoService {
 
     private final ProductoRepository productoRepository;
+    private final CategoriaFeign categoriaFeign;
 
     @Override
     public List<Producto> listar() {
-        return productoRepository.findAll();
+        List<Producto> productos = productoRepository.findAll();
+        productos.forEach(p ->
+                p.setCategoria(categoriaFeign.buscarPorId(p.getCategoriaId())));
+        return productos;
     }
 
     @Override
     public Optional<Producto> buscarPorId(Integer id) {
-        return productoRepository.findById(id);
+        return productoRepository.findById(id).map(p -> {
+            p.setCategoria(categoriaFeign.buscarPorId(p.getCategoriaId()));
+            return p;
+        });
     }
 
     @Override
     public Producto guardar(Producto producto) {
-        producto.setId(null); // evita el 500 si el cliente envía "id": 0
         return productoRepository.save(producto);
     }
 

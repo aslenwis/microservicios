@@ -1,7 +1,7 @@
-package com.ejemplo.msproductoservice.controller;
+package com.ejemplo.msproducto.controller;
 
-import com.ejemplo.msproductoservice.entity.Producto;
-import com.ejemplo.msproductoservice.service.ProductoService;
+import com.ejemplo.msproducto.entity.Producto;
+import com.ejemplo.msproducto.service.ProductoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

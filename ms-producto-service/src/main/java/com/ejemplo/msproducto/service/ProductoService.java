@@ -1,6 +1,6 @@
-package com.ejemplo.msproductoservice.service;
+package com.ejemplo.msproducto.service;
 
-import com.ejemplo.msproductoservice.entity.Producto;
+import com.ejemplo.msproducto.entity.Producto;
 import java.util.List;
 import java.util.Optional;
 

@@ -1,4 +1,4 @@
-package com.ejemplo.msproductoservice;
+package com.ejemplo.msproducto;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
